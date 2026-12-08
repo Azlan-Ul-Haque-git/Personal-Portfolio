@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Azlan Ul Haque | Full-Stack MERN Developer</title>
+<meta name="claude:search" content="Multi-page interactive 3D portfolio for Azlan Ul Haque, a MERN developer heading into a B.Tech in AI and Data Science. Pages for home, projects, skills, about, blog and contact, with a neural-network sphere that moves between pages, a 3D skill carousel and project detail popups.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a1c;--line:#262a52;--text:#eceaff;--mute:#9a9cc4;--a:#8b7bff;--b:#2de2c8;--glass:rgba(19,21,47,.66);--ink:#07081a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f3ff;--line:#d3d0f3;--text:#16143a;--mute:#5d5e86;--a:#5b49e8;--b:#0a8f7e;--glass:rgba(255,255,255,.74);color-scheme:light}}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#glow{position:fixed;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:radial-gradient(circle,rgba(139,123,255,.2),transparent 65%);pointer-events:none;z-index:1;left:-999px;top:0}
+main,footer,nav{position:relative;z-index:2}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:var(--glass);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav>a{font:800 18px Sora,sans-serif}
+nav ul{display:flex;gap:6px;list-style:none;padding:0}
+nav li a{display:block;padding:7px 14px;border-radius:99px;font-size:14px;color:var(--mute);transition:.25s}
+nav li a:hover,nav li a.on{color:var(--text);background:rgba(139,123,255,.18)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 12px;font:inherit}
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;font:700 15px Manrope,sans-serif;border:1px solid var(--line);cursor:pointer;background:transparent;color:var(--text);transition:transform .15s,box-shadow .3s}
+.btn.p{background:linear-gradient(120deg,var(--a),var(--b));color:var(--ink);border:0;box-shadow:0 10px 34px -10px var(--a)}
+.view{display:none;max-width:1180px;margin:auto;padding:110px 5vw 70px;min-height:100vh}
+.view.on{display:block}
+.view.on>*{animation:fade .7s both}.view.on>*:nth-child(2){animation-delay:.08s}.view.on>*:nth-child(3){animation-delay:.16s}.view.on>*:nth-child(n+4){animation-delay:.24s}
+@keyframes fade{from{opacity:0;transform:translateY(22px)}}
+#v-home{display:none;flex-direction:column;justify-content:center;padding-top:120px}
+#v-home.on{display:flex}
+.hl{font-size:clamp(42px,8vw,96px);font-weight:800;letter-spacing:-.03em;max-width:10ch;perspective:600px}
+.hl i{display:inline-block;font-style:normal;color:hsl(calc(255 - var(--i)*6) 90% 70%);animation:up .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms + var(--d,0s))}
+@keyframes up{from{opacity:0;transform:translateY(70%) rotateX(-90deg)}}
+.role{font:600 clamp(18px,2.6vw,26px) Sora,sans-serif;margin:20px 0;min-height:1.6em}
+.role span{border-right:2px solid var(--b);padding-right:4px}
+.lead{max-width:54ch;color:var(--mute);font-size:18px}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--glass);font-size:13px;color:var(--mute);margin-bottom:22px;width:fit-content}
+.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 12px var(--b);animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.3}}
+h2{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.02em;margin-bottom:12px}
+h3{font-size:19px}
+.sub{color:var(--mute);max-width:58ch;margin-bottom:34px}
+.mq{overflow:hidden;margin:70px -5vw 0;border-block:1px solid var(--line);background:var(--glass);padding:14px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 28s linear infinite;font:700 20px Sora,sans-serif;color:var(--mute)}
+.mq b{color:var(--a);margin:0 22px;font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;perspective:1000px;margin-top:8px}
+.card{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:24px;transform-style:preserve-3d;transition:transform .15s,border-color .3s;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.card:hover{border-color:var(--a)}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(139,123,255,.24),transparent 60%);pointer-events:none}
+.card p{color:var(--mute);font-size:14.5px;flex:1}
+button.card{text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(139,123,255,.15);color:var(--a);font-weight:700}
+.more{color:var(--b);font-weight:700;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font:600 13px Manrope,sans-serif}
+.filters button.on{background:var(--a);color:var(--ink);border-color:var(--a)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:60px 0 10px}
+.stats div{border-left:2px solid var(--a);padding-left:16px}
+.stats b{font:800 40px Sora,sans-serif;display:block}.stats span{color:var(--mute);font-size:14px}
+.stage{height:380px;perspective:1100px;display:grid;place-items:center;margin:10px 0 40px;overflow:hidden}
+.ring{position:relative;width:150px;height:56px;transform-style:preserve-3d;animation:sp 26s linear infinite}
+.stage:hover .ring{animation-play-state:paused}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;border:1px solid var(--a);border-radius:12px;background:var(--glass);backdrop-filter:blur(6px);font:700 15px Sora,sans-serif;box-shadow:0 0 24px -6px var(--a);transform:rotateY(calc(var(--k)*(360deg/var(--n)))) translateZ(var(--z,300px))}
+.stage{position:relative}
+.ring.r2{animation-direction:reverse;animation-duration:34s;position:absolute;left:50%;top:50%;width:120px;height:44px;margin:-22px 0 0 -60px}
+.ring.r2 span{border-color:var(--b);box-shadow:0 0 24px -6px var(--b);--z:200px;font-size:13px}
+@keyframes sp{to{transform:rotateX(-12deg) rotateY(360deg)}}
+.ring{transform:rotateX(-12deg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cols h3{color:var(--b);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.tl{border-left:2px solid var(--line);padding-left:28px;display:flex;flex-direction:column;gap:28px;margin:10px 0 40px}
+.tl div{position:relative}
+.tl div:before{content:"";position:absolute;left:-36px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--a);box-shadow:0 0 0 5px var(--bg),0 0 16px var(--a)}
+.tl small{color:var(--b);font-weight:700}.tl p{color:var(--mute);font-size:15px}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--glass);margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--mute);margin-top:8px}
+form{display:grid;gap:14px;max-width:560px}
+input,textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:inherit}
+.lnk{display:block;color:var(--b);font-weight:700;margin:6px 0}
+#modal{position:fixed;inset:0;z-index:8;background:rgba(5,6,20,.7);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
+#modal.on{display:grid}
+#modal .box{max-width:520px;width:100%;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--a);border-radius:22px;padding:30px;animation:pop .45s cubic-bezier(.2,.9,.3,1.2);background-color:var(--bg)}
+@keyframes pop{from{opacity:0;transform:perspective(800px) rotateX(25deg) scale(.9)}}
+#modal ul{padding-left:18px;margin:12px 0;color:var(--mute)}
+#modal .box.wide{max-width:720px;max-height:86vh;overflow:auto}
+.post p{color:var(--mute);margin:14px 0;line-height:1.75}
+.wipe{position:fixed;inset:0;z-index:9;background:linear-gradient(160deg,var(--a),var(--b));transform:translateY(101%);pointer-events:none}
+.wipe.in{transform:none;transition:transform .35s cubic-bezier(.7,0,.3,1)}
+.wipe.out{transform:translateY(-101%);transition:transform .45s cubic-bezier(.7,0,.3,1)}
+#pre{position:fixed;inset:0;z-index:10;background:var(--bg);display:grid;place-items:center;font:800 14vw Sora,sans-serif;transition:opacity .6s,visibility .6s}
+#pre.done{opacity:0;visibility:hidden}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 5vw}
+@media(max-width:820px){.menu{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 5vw;border-bottom:1px solid var(--line)}nav ul.on{display:flex}.two{grid-template-columns:1fr}.ring{--z:210px}.ring span{--z:210px}.ring.r2 span{--z:140px}.stage{height:320px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#pre{display:none}}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true">0</div>
+<canvas id="bg" aria-hidden="true"></canvas><div id="glow"></div><div class="wipe" id="wipe"></div>
+<nav><a href="#home">Azlan<span style="color:var(--a)">.dev</span></a><button class="menu" id="mb" aria-label="Menu">Menu</button>
+<ul id="nl"><li><a href="#home">Home</a></li><li><a href="#work">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#about">About</a></li><li><a href="#goals">Goals</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li><li><a href="https://azlanulhaque-portfolio.vercel.app/resume.pdf" target="_blank" rel="noopener">Resume</a></li></ul></nav>
+<main>
+<section class="view" id="v-home">
+<span class="badge">Open to internships and freelance work</span>
+<h1 class="hl" id="hl" aria-label="Azlan Ul Haque"></h1>
+<p class="role"><span id="typed"></span></p>
+<p class="lead">I build fast, scalable web applications with the MERN stack and AI integrations. Clean interfaces and real-world problems today. Starting a B.Tech in Artificial Intelligence &amp; Data Science next year, with the goal of becoming a Data Engineer.</p>
+<div class="row"><a class="btn p" href="#work">Explore projects</a><a class="btn" href="#contact">Hire me</a></div>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<div class="stats"><div><b data-n="10">0</b><span>Projects deployed</span></div><div><b data-n="5">0</b><span>AI-integrated projects</span></div><div><b data-n="8">0</b><span>Featured builds</span></div><div><b data-n="2026">0</b><span>Diploma graduation</span></div></div>
+<h2 style="margin-top:60px">What I do</h2><div class="grid" style="margin-bottom:10px"><div class="card"><h3>Web development</h3><p>Full MERN stack applications with authentication, dashboards and modern UI.</p></div><div class="card"><h3>Frontend design</h3><p>Responsive, clean interfaces built with modern CSS and smooth interaction.</p></div><div class="card"><h3>AI integration</h3><p>Chatbots, APIs and AI-powered features added to real products.</p></div></div>
+</section>
+
+<section class="view" id="v-work"><h2>Projects</h2><p class="sub">Full-stack systems, AI tools and polished front ends. Click a card for details.</p><div class="filters" id="flt"></div><div class="grid" id="pg"></div></section>
+
+<section class="view" id="v-skills"><h2>Skills</h2><p class="sub">Hover to pause the carousel. Outer ring is my core stack, inner ring is tools and AI.</p>
+<div class="stage"><div class="ring" id="r1"></div><div class="ring r2" id="r2"></div></div>
+<div class="cols" id="sg"></div>
+<h2 style="margin-top:50px">Currently learning</h2><div class="cols"><div class="card"><h3>Next.js</h3><p>Production-ready React apps with server rendering.</p></div><div class="card"><h3>TypeScript</h3><p>Type-safe, scalable code architecture.</p></div><div class="card"><h3>AI integrations</h3><p>OpenAI APIs and AI-powered web applications.</p></div></div></section>
+
+<section class="view" id="v-about"><h2>About me</h2>
+<p class="sub">MERN developer and final-year IT Diploma student (2023–2026). I enjoy building clean interfaces, learning new technologies and shipping real-world applications, and I build and deploy on GitHub while exploring open source and AI.</p>
+<div class="two"><div><h3 style="margin-bottom:18px">Journey</h3><div class="tl"><div><small>2027</small><h3>B.Tech, AI &amp; Data Science</h3><p>Starting next year, with the goal of becoming a Data Engineer.</p></div><div><small>2026</small><h3>IT Diploma completed</h3><p>Finished the diploma while building MERN and AI projects.</p></div><div><small>2025</small><h3>MERN projects</h3><p>Built an AI chatbot, e-commerce and real-time chat apps.</p></div><div><small>2024</small><h3>Frontend development</h3><p>Learned React, UI design, animations and responsive design.</p></div><div><small>2023</small><h3>Started coding</h3><p>HTML, CSS and JavaScript basics.</p></div></div></div>
+<div><h3 style="margin-bottom:18px">Certifications</h3><div class="cols" style="grid-template-columns:1fr;margin-bottom:34px"><div class="card"><h3>Frontend Web Development</h3><p>Responsive design, HTML, CSS and JavaScript.</p></div><div class="card"><h3>MERN Stack Development</h3><p>Full-stack apps with MongoDB, Express, React and Node.</p></div><div class="card"><h3>AI &amp; Modern Web Tools</h3><p>AI integrations, APIs and modern workflows.</p></div></div>
+<h3 style="margin-bottom:14px">FAQ</h3><details><summary>What technologies do you use?</summary><p>Mainly the MERN stack, Firebase and AI integrations.</p></details><details><summary>Do you build responsive websites?</summary><p>Yes. Every project works across desktop, tablet and mobile.</p></details></div></div></section>
+
+<section class="view" id="v-goals"><h2>Future goals</h2>
+<p class="sub">I’m starting a B.Tech in Artificial Intelligence &amp; Data Science next year, and my long-term goal is to become a Data Engineer.</p>
+<div class="two"><div><h3 style="margin-bottom:18px">My roadmap</h3><div class="tl"><div><small>Now · 2026</small><h3>Full-stack and AI projects</h3><p>Finishing my IT Diploma while building MERN and AI-powered applications.</p></div><div><small>2027</small><h3>B.Tech, AI &amp; Data Science</h3><p>Start the degree and build strong foundations in programming, databases and statistics.</p></div><div><small>During B.Tech</small><h3>Data engineering skills</h3><p>Learn data pipelines, cloud platforms and big-data tools, and build real data projects.</p></div><div><small>Goal</small><h3>Data Engineer</h3><p>Design reliable pipelines and data platforms that power analytics and AI products.</p></div></div></div>
+<div><h3 style="margin-bottom:18px">Skills I plan to build</h3><div class="cols" style="grid-template-columns:1fr"><div class="card"><h3>Foundations</h3><p>Python, SQL, DBMS, data structures and statistics. I already work with Python, SQL and databases.</p></div><div class="card"><h3>Data pipelines</h3><p>ETL and ELT, batch and streaming processing, Apache Spark and Kafka.</p></div><div class="card"><h3>Cloud and storage</h3><p>Data warehouses, cloud platforms such as AWS or GCP, and Docker.</p></div><div class="card"><h3>Workflow and quality</h3><p>Airflow for scheduling, Git, testing and data monitoring.</p></div></div></div></div>
+<div class="card" style="margin-top:34px"><h3>Why data engineering?</h3><p>AI is only as good as the data behind it. My web background in APIs, databases and backends is a strong start, and I want to build the systems that collect, clean and deliver data at scale.</p></div></section>
+<section class="view" id="v-blog"><h2>Blog</h2><p class="sub">Notes on web development and learning in the AI era.</p>
+<div class="grid" id="bl"></div></section>
+
+<section class="view" id="v-contact"><div class="two"><div><h2>Need a MERN developer?</h2><p class="sub">I build modern websites, web apps and AI-powered features. Send a message and I’ll reply soon.</p>
+<a class="lnk" href="mailto:azlanulhaque9@gmail.com">azlanulhaque9@gmail.com</a><a class="lnk" href="https://github.com/Azlan-Ul-Haque-git" target="_blank" rel="noopener">github.com/Azlan-Ul-Haque-git</a><a class="lnk" href="https://www.linkedin.com/in/azlan-ul-haque-92b978267" target="_blank" rel="noopener">linkedin.com/in/azlan-ul-haque</a></div>
+<form id="f"><input id="n" placeholder="Your name" required aria-label="Your name"><input id="e" type="email" placeholder="Your email" required aria-label="Your email"><textarea id="m" rows="4" placeholder="Your message" required aria-label="Your message"></textarea><button class="btn p" type="submit">Send message</button></form></div></section>
+</main>
+<footer>© 2026 Azlan Ul Haque · MERN Stack Developer based in India</footer>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbx"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const P=[
+["College ERP System","Full-stack college management system with authentication, student management, attendance and an admin dashboard.","React • Node.js • MongoDB • Express","MERN","Role-based authentication|Admin dashboard|Responsive UI",[["Live","https://college-erp-client-eight.vercel.app/"],["Client code","https://github.com/Azlan-Ul-Haque-git/college-erp-client"],["Server code","https://github.com/Azlan-Ul-Haque-git/college-erp-server"]]],
+["AI Spend Audit","AI-powered expense auditing platform with analytics, smart insights and a modern dashboard.","React • AI APIs • Firebase","AI","AI expense analysis|Smart dashboard|Responsive design",[["Live","https://ai-spend-audit-gray.vercel.app/"],["Code","https://github.com/Azlan-Ul-Haque-git/ai-spend-audit"]]],
+["MySkillForge AI","AI learning and productivity platform that helps users build skills with a clean dashboard.","React • AI Integration • Firebase","AI","AI-based features|Clean dashboard UI|Responsive experience",[["Live","https://myskillforgeai.netlify.app/"]]],
+["Visitor Pass Management","Visitor entry system with secure admin controls and real-time record handling.","MERN Stack • MongoDB • Express","MERN","Visitor tracking|Admin panel|Secure authentication",[["Code","https://github.com/Azlan-Ul-Haque-git/Visitor-Pass-MAnagement-System-MERN-PROJECT"]]],
+["SteganoSecure X","Steganography app for hiding and protecting sensitive information inside media files.","Python • Security • Encryption","Security","Secure data hiding|Encryption features|File protection",[["Code","https://github.com/Azlan-Ul-Haque-git/SteganoSecure-X"]]],
+["Azis Invites","Responsive invitation and business website with Firebase integration and admin features.","HTML • CSS • JavaScript • Firebase","Frontend","Admin dashboard|Firebase database|Mobile responsive",[["Live","https://azis-invites.web.app/"]]],
+["Azis Cafe","Cafe and restaurant website with premium UI, smooth animations and full responsiveness.","HTML • CSS • JavaScript • Netlify","Frontend","Fully responsive design|Smooth animations|Modern UI/UX",[["Live","https://azis-cafe.netlify.app/"]]],
+["Azis Zikr","Spiritual reminder web app with a clean interface, responsive layout and Firebase hosting.","HTML • CSS • JavaScript • Firebase","Frontend","Responsive design|Clean user interface|Firebase hosting",[["Live","https://azis-zikr.web.app/"]]]];
+const S=[["Frontend","HTML5, CSS3, JavaScript, React.js, responsive design, UI/UX"],["Backend","Node.js, Express.js, REST APIs, authentication, server logic"],["Database","MongoDB, Firebase, SQL, DBMS"],["AI & Security","OpenAI APIs, AI integrations, steganography, encryption basics"],["Deployment","Firebase Hosting, Vercel, Netlify, GitHub Pages"],["Tools","Git, GitHub, VS Code, Postman, npm"]];
+const R1=["MongoDB","Express","React","Node.js","HTML5","CSS3","JavaScript","Python","SQL","DBMS"],R2=["Firebase","Git","Postman","Vercel","OpenAI APIs","Netlify"];
+const ring=(id,a)=>{$(id).style.setProperty("--n",a.length);$(id).innerHTML=a.map((t,k)=>`<span style="--k:${k}">${t}</span>`).join("")};ring("#r1",R1);ring("#r2",R2);
+$("#sg").innerHTML=S.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("#mq").innerHTML=("React<b>✦</b>Node.js<b>✦</b>MongoDB<b>✦</b>Express<b>✦</b>Firebase<b>✦</b>Python<b>✦</b>AI APIs<b>✦</b>Next.js<b>✦</b>").repeat(4);
+let cur="All";const cats=["All","MERN","AI","Frontend","Security"];
+function draw(){$("#flt").innerHTML=cats.map(c=>`<button class="${c==cur?"on":""}">${c}</button>`).join("");
+$("#pg").innerHTML=P.map((p,i)=>[p,i]).filter(x=>cur=="All"||x[0][3]==cur).map(([p,i])=>`<button class="card tilt" data-i="${i}"><h3>${p[0]}</h3><p>${p[1]}</p><div class="tags">${p[2].split(" • ").map(t=>`<span>${t}</span>`).join("")}</div><span class="more">View details</span></button>`).join("")}
+$("#flt").onclick=e=>{if(e.target.tagName=="BUTTON"){cur=e.target.textContent;draw()}};draw();
+$("#pg").onclick=e=>{const c=e.target.closest("[data-i]");if(!c)return;const p=P[c.dataset.i];$("#mbx").className="box";$("#mbx").innerHTML=`<h2 style="font-size:28px">${p[0]}</h2><p style="color:var(--mute);margin:8px 0">${p[1]}</p><div class="tags">${p[2].split(" • ").map(t=>`<span>${t}</span>`).join("")}</div><ul>${p[4].split("|").map(h=>`<li>${h}</li>`).join("")}</ul><div class="row" style="margin-top:18px">${p[5].map((l,k)=>`<a class="btn ${k?"":"p"}" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}<button class="btn" id="cl">Close</button></div>`;$("#modal").classList.add("on");$("#cl").focus()};
+const closeM=()=>$("#modal").classList.remove("on");
+$("#modal").onclick=e=>{if(e.target.id=="modal"||e.target.id=="cl")closeM()};addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});
+// blog
+const B=[
+["Why I Learn MERN Even in AI Era","Career","AI tools can write code in seconds, so why spend months learning a full stack? Because someone still has to decide what to build, spot what is wrong and keep it running.\nWhen I use AI to generate a route or a component, I can only trust it if I understand requests, databases, authentication and state. Fundamentals are what let me review, fix and improve what AI gives me.\nMERN gives me one language, JavaScript, from the database to the browser, so I can follow a feature end to end. For me AI is a fast assistant, and strong basics are what make me the developer in charge."],
+["How I Structure a MERN Project","MERN","A clear structure saves hours later. I keep the client and the server as separate projects, which is how I built my College ERP System.\nOn the server I split code into routes, controllers and models. Routes define the URLs, controllers hold the logic and models describe the MongoDB data. Secrets such as database URLs live in environment variables, never in the code.\nOn the client I group by feature: pages, reusable components, and one place for API calls. Deploying the front end and back end separately also makes each easier to debug."],
+["Role-Based Authentication Explained","MERN","Many real apps need different people to see different things: an admin manages records, a user only sees their own. That is role-based authentication.\nThe usual flow is simple. A user logs in, the server checks the password and returns a signed token (JWT) that includes the user’s role. The client sends the token with each request.\nOn the server, a small middleware reads the token and checks the role before running the route. Admin-only routes reject everyone else. I use this idea in projects like the College ERP System and Visitor Pass Management, and the key lesson is to always enforce roles on the server, not only by hiding buttons in the UI."],
+["Adding AI to a Web App the Simple Way","AI","Adding AI to a project is mostly good plumbing. The browser sends the user’s input to my own backend, the backend calls the AI API, and the answer comes back to the page.\nThe most important rule is to keep API keys on the server. Anything in front-end code can be read by anyone.\nThe rest is polish: write a clear prompt, show a loading state, handle errors and timeouts, and limit how often one user can call it. Projects like AI Spend Audit and MySkillForge AI taught me that the AI part is small, and the experience around it is what makes it useful."],
+["Firebase or MongoDB? How I Choose","Tools","I use both, and the choice depends on the project.\nFirebase is great when I want to ship fast: hosting, a database and sign-in in one place, with little server code. That suits sites like Azis Invites and Azis Zikr.\nMongoDB with Express and Node suits apps with custom logic, such as dashboards with roles and relationships between records, where I want full control of the API.\nMy rule: small, quick and mostly front-end means Firebase. Complex rules and a custom backend means MERN."],
+["My Road to a B.Tech in AI & Data Science","Journey","I started with HTML, CSS and JavaScript in 2023, moved into React and full-stack MERN projects, and I finish my IT Diploma in 2026. The next step, next year, is a B.Tech in Artificial Intelligence and Data Science.\nMy plan is to build solid Python, statistics and machine learning foundations, then connect them to the web apps I already know how to build. I am also learning Next.js and TypeScript so my products are production-ready.\nMy long-term goal is to become a Data Engineer, building the pipelines and data platforms that power AI products. I will keep sharing what I learn here."]];
+const wc=p=>Math.max(1,Math.round(p.split(/\s+/).length/200));
+$("#bl").innerHTML=B.map((p,i)=>`<button class="card tilt" data-b="${i}"><div class="tags"><span>${p[1]}</span></div><h3>${p[0]}</h3><p>${p[2].split("\n")[0]}</p><span class="more">Read post · ${wc(p[2])} min</span></button>`).join("");
+$("#bl").onclick=e=>{const c=e.target.closest("[data-b]");if(!c)return;const p=B[c.dataset.b];$("#mbx").className="box wide post";$("#mbx").innerHTML=`<div class="tags"><span>${p[1]}</span></div><h2 style="font-size:28px;margin-top:12px">${p[0]}</h2>${p[2].split("\n").map(t=>`<p>${t}</p>`).join("")}<div class="row"><a class="btn" href="https://azlanulhaque-portfolio.vercel.app/blog.html" target="_blank" rel="noopener">Original blog page</a><button class="btn p" id="cl">Close</button></div>`;$("#modal").classList.add("on");$("#cl").focus()};
+// headline letters
+let ix=0;$("#hl").innerHTML="Azlan Ul Haque".split(" ").map(w=>`<span style="display:inline-block;white-space:nowrap">${[...w].map(c=>`<i style="--i:${ix++};--d:${rm?0:1.1}s">${c}</i>`).join("")}</span> `).join("");
+// typing
+const roles=["Full-Stack MERN Developer","AI Web App Builder","Aspiring Data Engineer"];let ri=0,ci=0,del=false;
+(function t(){const w=roles[ri];$("#typed").textContent=rm?w:w.slice(0,ci);if(rm)return;ci+=del?-1:1;let d=del?35:70;if(!del&&ci>w.length){del=true;d=1400}else if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0;d=300}setTimeout(t,d)})();
+// counters
+function count(v){v.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,s=performance.now();(function f(t){const k=Math.min((t-s)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(n<2000?"+":"");if(k<1)requestAnimationFrame(f)})(s)})}
+// tilt + glow
+const fine=matchMedia("(pointer:fine)").matches;
+document.addEventListener("pointermove",e=>{if(fine){$("#glow").style.left=e.clientX+"px";$("#glow").style.top=e.clientY+"px"}const c=e.target.closest&&e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");if(!rm&&c.classList.contains("tilt"))c.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateZ(8px)`});
+document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".card");if(c)c.style.transform=""});
+// contact
+$("#f").onsubmit=e=>{e.preventDefault();location.href=`mailto:azlanulhaque9@gmail.com?subject=${encodeURIComponent("Portfolio message from "+$("#n").value)}&body=${encodeURIComponent($("#m").value+"\n\n"+$("#e").value)}`};
+$("#mb").onclick=()=>$("#nl").classList.toggle("on");
+// 3D scene targets per page: x, y, scale, hue(0-1), speed, opacity
+const T={home:[2.4,0,1,.72,1,1],work:[-4.2,0,.7,.5,.6,.5],skills:[0,0,1.5,.8,.4,.3],about:[4,.3,.8,.46,.7,.55],goals:[-3.4,.2,1.1,.1,.9,.6],blog:[-3.8,-.3,.8,.62,.8,.5],contact:[3,0,1.1,.7,1.2,.7]};
+let page="home",boost=0,tgt=T.home,onTick=()=>{};
+function show(p){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id=="v-"+p));document.querySelectorAll("#nl a").forEach(a=>a.classList.toggle("on",a.hash=="#"+p));scrollTo(0,0);tgt=T[p];boost=8;$("#nl").classList.remove("on");closeM();if(p=="home")count($("#v-home"));document.title=(p=="home"?"":p[0].toUpperCase()+p.slice(1)+" | ")+"Azlan Ul Haque"}
+function route(first){const p=T[location.hash.slice(1)]?location.hash.slice(1):"home";if(first||p==page){page=p;show(p);return}page=p;const w=$("#wipe");w.className="wipe in";setTimeout(()=>{show(p);w.className="wipe out";setTimeout(()=>w.className="wipe",500)},360)}
+addEventListener("hashchange",()=>route(rm));route(true);
+// preloader
+(function(){const pre=$("#pre");if(rm)return;let s=performance.now();(function f(t){const k=Math.min((t-s)/1100,1);pre.textContent=Math.round(k*100);if(k<1)requestAnimationFrame(f);else pre.classList.add("done")})(s)})();
+// THREE
+try{
+const cv=$("#bg"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=8;
+const g=new THREE.Group();sc.add(g);const col=new THREE.Color(),mats=[];
+const M=(c,o,w)=>{const m=new THREE.MeshBasicMaterial({color:c,wireframe:w,transparent:true,opacity:o});mats.push(m);return m};
+g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,1),M(0x8b7bff,.2,true)));
+const N=120,pts=[];for(let i=0;i<N;i++){const u=Math.random()*2-1,t=Math.random()*6.283,r=Math.sqrt(1-u*u),q=2.6+Math.random()*1.2;pts.push(new THREE.Vector3(r*Math.cos(t)*q,u*q,r*Math.sin(t)*q))}
+const dots=new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts),new THREE.PointsMaterial({color:0x2de2c8,size:.08,transparent:true}));g.add(dots);
+const lp=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(pts[i].distanceTo(pts[j])<1.4)lp.push(pts[i],pts[j]);
+const lines=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lp),new THREE.LineBasicMaterial({color:0x8b7bff,transparent:true,opacity:.35}));g.add(lines);
+const core=new THREE.Mesh(new THREE.OctahedronGeometry(.8,0),M(0x2de2c8,.9,true));g.add(core);
+const rings=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.TorusGeometry(3.4+i*.5,.012,8,120),M(i%2?0x2de2c8:0x8b7bff,.5,false));m.rotation.set(i*1.1,i*.7,0);g.add(m);return m});
+const SN=700,sp=new Float32Array(SN*3);for(let i=0;i<SN*3;i++)sp[i]=(Math.random()-.5)*(i%3==2?30:40);
+const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(sp,3));const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0x9a9cc4,size:.05,transparent:true,opacity:.7}));sc.add(stars);
+let mx=0,my=0,sy=0,cx=2.4,cy=0,cs=1,ch=.72,csd=1,co=1;
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});addEventListener("scroll",()=>sy=scrollY/Math.max(1,document.body.scrollHeight-innerHeight));
+let wide=true;function rs(){const w=innerWidth,h=innerHeight;wide=w>900;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}rs();addEventListener("resize",rs);
+let last=0;(function loop(t){const dt=Math.min((t-last)/1000,.05);last=t;const L=k=>1-Math.pow(1-k,dt*60);
+const [x,y,s,h,sd,o]=tgt;cx+=((wide?x:0)-cx)*L(.05);cy+=(y-cy)*L(.05);cs+=((wide?s:s*.65)-cs)*L(.05);ch+=(h-ch)*L(.05);csd+=(sd-csd)*L(.05);co+=((wide?o:o*.55)-co)*L(.05);boost*=Math.pow(.96,dt*60);
+const sp2=rm?0:(csd+boost)*dt;g.rotation.y+=sp2*.25;g.rotation.x+=(my*.5+sy*1.2-g.rotation.x)*L(.04)*.3;core.rotation.x+=sp2;core.rotation.y+=sp2*1.4;
+rings.forEach((r,i)=>{r.rotation.x+=sp2*(.2+i*.1);r.rotation.z+=sp2*(.15-i*.1)});
+g.position.set(cx+mx*.6,cy-sy*1.5,0);g.scale.setScalar(cs*(1+Math.sin(t/900)*.015));
+stars.rotation.y+=dt*.01*(1+boost);cam.position.x+=(mx*1.2-cam.position.x)*L(.04);cam.position.y+=(-my*.8-cam.position.y)*L(.04);cam.lookAt(0,0,0);
+col.setHSL(ch,.85,.62);mats.forEach((m,i)=>{if(i!=1){m.color.copy(col)}});lines.material.color.setHSL(ch+.05,.8,.65);dots.material.color.setHSL(ch-.2<0?ch+.8:ch-.2,.85,.6);
+dots.material.opacity=co;lines.material.opacity=.35*co;mats.forEach(m=>m.opacity=Math.min(m.opacity,.9));rings.forEach(r=>r.material.opacity=.5*co);
+R.render(sc,cam);requestAnimationFrame(loop)})(0);
+}catch(err){console.error("3D unavailable",err)}
+</script>
+</body>
+</html>
